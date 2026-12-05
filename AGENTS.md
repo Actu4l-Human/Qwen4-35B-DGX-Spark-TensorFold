@@ -27,3 +27,58 @@ Show a GitHub name with `--github-name` only when the human opts in.
 Use `atc who <file> --json` to inspect overlapping edits and `atc overlap --json` before opening a pull request.
 Resolve reported conflicts and link the issue in the pull request description so other contributors can see the work in progress.
 Before opening or updating a pull request, run the [pull request skill](docs/pr/SKILL.md) pre-flight.
+
+# Qwen4 TensorFold Development
+
+## Workflow
+
+- OpenSpec is the source of truth for requirements.
+- Follow the active OpenSpec change and its tasks.
+- Read upstream CONTRIBUTING.md and contributor skills.
+- Inspect existing implementations before writing code.
+- Do not implement unapproved architectural changes.
+- Update specifications when discoveries invalidate assumptions.
+
+## Agent orchestration
+
+- Use plan/slow roles for architecture and kernel design.
+- Use task agents for isolated implementation work.
+- Use reviewer for numerical correctness and regression review.
+- Use security-reviewer for loaders, API and resource boundaries.
+- Delegate only independent work with explicit file ownership.
+
+## Correctness
+
+- Compare against pinned reference implementations.
+- Validate tokenizer and chat-template parity.
+- Validate intermediate tensors and layer outputs.
+- Validate full-model logits and deterministic generation.
+- Test prefill/decode equivalence and cache restoration.
+- Test concurrent request state isolation.
+- Never relax numerical tolerances merely to pass a test.
+
+## Performance
+
+- Establish a reproducible baseline before optimization.
+- Measure prefill and decode separately.
+- Record TTFT, throughput, memory and context length.
+- Separate per-request throughput from aggregate throughput.
+- Profile kernels before introducing optimizations.
+- Retain correctness tests after every optimization.
+
+## Hardware
+
+- Primary target: GB10 / SM121 / ARM64.
+- Single-Spark deployment takes priority.
+- Dual-Spark support requires measured scaling benefits.
+- Do not modify host drivers, kernel or CUDA installation
+  without explicit approval.
+
+## Evidence
+
+- Pin model, engine and toolchain revisions.
+- Save machine-readable validation results.
+- Never fabricate or extrapolate benchmark results.
+- Do not commit credentials, weights or large generated files.
+- Do not claim support until the real checkpoint passes
+  the relevant hardware qualification gates.

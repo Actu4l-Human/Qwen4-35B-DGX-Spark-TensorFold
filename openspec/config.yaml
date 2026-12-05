@@ -1,0 +1,104 @@
+
+schema: spec-driven
+skillsScope: project
+
+context: |
+  Project: Qwen4-35B-DGX-Spark-TensorFold
+
+  Objective:
+    Implement high-performance native Qwen4-35B-A3B
+    inference in TensorFold, optimized for NVIDIA DGX Spark.
+
+  Hardware:
+    - One NVIDIA DGX Spark system
+    - GB10 Blackwell, SM121
+    - 128 GiB unified memory
+    - ARM64 Ubuntu 24.04
+
+  Engine:
+    - Upstream TensorFold native Zig/CUDA engine
+    - Follow upstream CONTRIBUTING.md
+    - Load the TensorFold contributor skill
+    - Reuse existing kernels and model infrastructure
+    - Do not introduce a competing inference engine
+    - Python is permitted for tooling and references
+    - No Python runtime dependency for production inference
+
+  Model:
+    - Qwen/Qwen4-35B-A3B
+    - Architecture: qwen4_moe
+    - Hybrid Gated DeltaNet and sparse attention
+    - Four gated residual streams
+    - Per-layer n-gram embeddings
+    - Mixture-of-experts routing
+    - Native MTP speculative decoding
+
+  Priorities:
+    1. Numerical correctness
+    2. Native single-Spark inference
+    3. NVFP4 and mixed-precision support
+    4. Coding-agent compatibility
+    5. Decode and prefill performance
+    6. Long-context inference
+    7. Distributed inference
+    8. Multimodal support
+
+  Engineering principles:
+    - Pin upstream revisions and checkpoint revisions.
+    - Preserve compatibility with existing model families.
+    - Prefer reusable kernels over duplicated implementations.
+    - Fail explicitly on unsupported configurations.
+    - Never silently substitute unsupported operations.
+    - Require reproducible evidence for performance claims.
+    - Keep correctness and optimization changes separable.
+    - Keep model weights outside the Git repository.
+
+rules:
+  proposal:
+    - Identify existing upstream implementations.
+    - Document the architecture compatibility gaps.
+    - Define measurable success criteria.
+    - Identify dependencies and out-of-scope work.
+    - Record assumptions that require hardware validation.
+
+  specs:
+    - Use normative SHALL and MUST requirements.
+    - Include deterministic correctness scenarios.
+    - Include unsupported configuration scenarios.
+    - Define numerical comparison methods and tolerances.
+    - Require explicit memory and resource limits.
+    - Distinguish implemented from hardware-qualified behavior.
+
+  design:
+    - Reference upstream source files and commit IDs.
+    - Identify reusable TensorFold components.
+    - Document tensor shapes and supported data types.
+    - Document CUDA kernel and memory layout decisions.
+    - Evaluate alternatives before adding new kernels.
+    - Preserve checkpoint and tokenizer semantics.
+    - Document expected bottlenecks without claiming results.
+
+  tasks:
+    - Use small independently verifiable tasks.
+    - Include host-side and GPU-side tests.
+    - Include reference implementation comparisons.
+    - Include regression tests for affected model families.
+    - Include reproducible benchmark commands.
+    - Require evidence before marking a task complete.
+
+operations:
+  apply:
+    guidance:
+      - Read upstream contributor instructions first.
+      - Implement only the selected change.
+      - Reuse existing kernels wherever appropriate.
+      - Run relevant tests after each implementation unit.
+      - Record blockers and numerical discrepancies.
+      - Never mark an untested task as complete.
+
+  archive:
+    guidance:
+      - Confirm all required acceptance tests have passed.
+      - Preserve benchmark manifests and test receipts.
+      - Document known limitations.
+      - Do not archive incomplete or unqualified changes.
